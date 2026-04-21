@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-primary: #8b5cf6;
+  --color-secondary: #f97316;
+  --color-bg-soft: #f8fafc;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-soft text-slate-800 antialiased font-sans;
+  }
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-sm rounded-2xl;
+}
+
+.tag-blue { @apply bg-blue-500/10 dark:bg-blue-500/20 text-blue-500 dark:text-blue-400 border border-blue-200 dark:border-blue-800/30 px-2 py-0.5 rounded text-[10px] font-bold transition-colors hover:bg-blue-500 hover:text-white dark:hover:bg-blue-500; }
+.tag-blue::before { content: "#"; margin-right: 1px; }
+
+.tag-orange { @apply bg-orange-500/10 dark:bg-orange-500/20 text-orange-500 dark:text-orange-400 border border-orange-200 dark:border-orange-800/30 px-2 py-0.5 rounded text-[10px] font-bold transition-colors hover:bg-orange-500 hover:text-white dark:hover:bg-orange-500; }
+.tag-orange::before { content: "#"; margin-right: 1px; }
+
+.tag-purple { @apply bg-purple-500/10 dark:bg-purple-500/20 text-purple-500 dark:text-purple-400 border border-purple-200 dark:border-purple-800/30 px-2 py-0.5 rounded text-[10px] font-bold transition-colors hover:bg-purple-500 hover:text-white dark:hover:bg-purple-500; }
+.tag-purple::before { content: "#"; margin-right: 1px; }
+
+.tag-pink { @apply bg-pink-500/10 dark:bg-pink-500/20 text-pink-500 dark:text-pink-400 border border-pink-200 dark:border-pink-800/30 px-2 py-0.5 rounded text-[10px] font-bold transition-colors hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500; }
+.tag-pink::before { content: "#"; margin-right: 1px; }
+
+.tag-green { @apply bg-green-500/10 dark:bg-green-500/20 text-green-500 dark:text-green-400 border border-green-200 dark:border-green-800/30 px-2 py-0.5 rounded text-[10px] font-bold transition-colors hover:bg-green-500 hover:text-white dark:hover:bg-green-500; }
+.tag-green::before { content: "#"; margin-right: 1px; }
+
+.sticky-banner {
+  @apply absolute top-0 left-0 bg-gradient-to-r from-orange-500 to-yellow-400 text-white text-[9px] font-black px-3 py-1 rounded-br-xl shadow-lg;
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+}
