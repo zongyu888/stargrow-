@@ -189,7 +189,7 @@ function Navbar({ onHomeClick, onLinksClick, onAboutClick, onCategoryClick, onMe
             <Menu size={22} strokeWidth={3} />
           </button>
           <button onClick={onHomeClick} className="flex flex-col items-center">
-            <span className="text-xl font-black text-slate-800 dark:text-white tracking-tighter transition-colors">微生之最</span>
+            <span className="text-xl font-black text-slate-800 dark:text-white tracking-tighter transition-colors">星眸有光</span>
             <span className="text-[8px] font-bold text-slate-400 tracking-[0.2em] -mt-1 uppercase transition-colors">www.swszz.cn</span>
           </button>
           <button onClick={onSearchClick} className="p-2 text-slate-400">
@@ -201,7 +201,7 @@ function Navbar({ onHomeClick, onLinksClick, onAboutClick, onCategoryClick, onMe
         <div className="hidden lg:flex items-center w-full">
           <div className="flex items-center gap-2 shrink-0 cursor-pointer" onClick={onHomeClick}>
             <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-xl">W</div>
-            <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-400 transition-colors">微生之最</span>
+            <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-400 transition-colors">星眸有光</span>
           </div>
 
           <div className="flex-1 flex justify-center items-center gap-8 text-sm font-bold text-slate-600 dark:text-slate-300">
@@ -322,7 +322,7 @@ function Hero({ onSearchClick, onSearch }: { onSearchClick: () => void; onSearch
               <span 
                 key={tag} 
                 onClick={() => onSearch(tag)}
-                className="px-3 py-1 sm:px-4 sm:py-1.5 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm shadow-sm border border-slate-100 dark:border-white/10 rounded-full text-[10px] sm:text-sm text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors cursor-pointer"
+                className="px-3 py-1 sm:px-4 sm:py-1.5 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm shadow-sm border border-slate-100 dark:border-white/10 rounded-full text-[10px] sm:text-sm text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:border-primary/30 dark:hover:border-primary/30 transition-all cursor-pointer"
               >
                 {tag}
               </span>
@@ -593,16 +593,16 @@ function CategoryPage({ name, onPostClick }: { name: string; onPostClick: (post:
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="min-h-screen pt-20"
+      className="min-h-screen pt-20 dark:bg-slate-950 transition-colors"
     >
       {/* Category Hero */}
       <div className="relative h-[400px] overflow-hidden">
         <img 
           src="https://picsum.photos/seed/girl_glasses/1600/900" 
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover dark:opacity-60"
           alt="Category Hero"
         />
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col justify-end p-8 sm:p-12">
+        <div className="absolute inset-0 bg-black/40 dark:bg-slate-950/40 backdrop-blur-[2px] flex flex-col justify-end p-8 sm:p-12">
           <div className="max-w-7xl mx-auto w-full">
             <div className="flex items-center gap-3 text-white mb-4">
               <div className="p-2 bg-white/20 backdrop-blur-md rounded-xl">
@@ -622,8 +622,8 @@ function CategoryPage({ name, onPostClick }: { name: string; onPostClick: (post:
 
       {/* Filter Bar */}
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="flex items-center gap-6 text-[13px] font-bold text-slate-400 mb-8 border-b border-slate-100 pb-4">
-          <span className="text-slate-800">排序</span>
+        <div className="flex items-center gap-6 text-[13px] font-bold text-slate-400 dark:text-slate-500 mb-8 border-b border-slate-100 dark:border-slate-800 pb-4 transition-colors">
+          <span className="text-slate-800 dark:text-white transition-colors">排序</span>
           <button className="hover:text-primary transition-colors">更新</button>
           <button className="hover:text-primary transition-colors">浏览</button>
           <button className="hover:text-primary transition-colors">点赞</button>
@@ -637,12 +637,12 @@ function CategoryPage({ name, onPostClick }: { name: string; onPostClick: (post:
               key={post.id}
               whileHover={{ y: -5 }}
               onClick={() => onPostClick(post)}
-              className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col sm:flex-row group cursor-pointer"
+              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col sm:flex-row group cursor-pointer transition-colors"
             >
               <div className="w-full sm:w-48 h-48 sm:h-auto shrink-0 relative overflow-hidden">
                 <img 
                   src={post.image} 
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 dark:opacity-80" 
                   alt={post.title}
                 />
                 {post.id === 'c1' && (
@@ -653,15 +653,15 @@ function CategoryPage({ name, onPostClick }: { name: string; onPostClick: (post:
               </div>
               <div className="p-6 flex flex-col justify-between flex-1">
                 <div>
-                  <h3 className="text-sm font-black text-slate-800 mb-2 leading-snug group-hover:text-primary transition-colors">
+                  <h3 className="text-sm font-black text-slate-800 dark:text-white mb-2 leading-snug group-hover:text-primary dark:group-hover:text-primary transition-colors">
                     {post.title}
                   </h3>
-                  <p className="text-[11px] text-slate-400 line-clamp-2 mb-4 font-medium">
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500 line-clamp-2 mb-4 font-medium transition-colors">
                     {post.excerpt}
                   </p>
                   <div className="flex flex-wrap gap-2 mb-4">
                     {post.tags?.map(tag => (
-                      <span key={tag} className="px-2 py-0.5 bg-pink-50 text-pink-500 rounded-md text-[9px] font-black italic">
+                      <span key={tag} className="px-2 py-0.5 bg-pink-50 dark:bg-pink-950/20 text-pink-500 dark:text-pink-400 rounded-md text-[9px] font-black italic transition-colors">
                         #{tag}
                       </span>
                     ))}
@@ -669,14 +669,14 @@ function CategoryPage({ name, onPostClick }: { name: string; onPostClick: (post:
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-5 h-5 rounded-full overflow-hidden border border-slate-100">
-                      <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=weisheng" alt="Author" />
+                    <div className="w-5 h-5 rounded-full overflow-hidden border border-slate-100 dark:border-slate-800 transition-colors">
+                      <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=weisheng" alt="Author" className="dark:opacity-80" />
                     </div>
-                    <span className="text-[10px] text-slate-400 font-bold">{post.author}</span>
-                    <span className="w-1 h-1 rounded-full bg-slate-200"></span>
-                    <span className="text-[10px] text-slate-400 font-bold">{post.time}</span>
+                    <span className="text-[10px] text-slate-400 dark:text-slate-500 font-bold transition-colors">{post.author}</span>
+                    <span className="w-1 h-1 rounded-full bg-slate-200 dark:bg-slate-800 transition-colors"></span>
+                    <span className="text-[10px] text-slate-400 dark:text-slate-500 font-bold transition-colors">{post.time}</span>
                   </div>
-                  <div className="flex items-center gap-3 text-[10px] text-slate-300 font-black">
+                  <div className="flex items-center gap-3 text-[10px] text-slate-300 dark:text-slate-700 font-black transition-colors">
                      <span className="flex items-center gap-1"><MessageSquare size={10} /> {post.comments}</span>
                      <span className="flex items-center gap-1"><Eye size={10} /> {post.views}</span>
                      <span className="flex items-center gap-1"><ThumbsUp size={10} /> {post.likes}</span>
@@ -689,7 +689,7 @@ function CategoryPage({ name, onPostClick }: { name: string; onPostClick: (post:
 
         {/* Load More */}
         <div className="flex justify-center pb-20">
-          <button className="flex items-center gap-2 px-8 py-3 bg-white border border-slate-100 rounded-full text-xs font-black text-slate-400 shadow-sm hover:shadow-md hover:text-slate-600 transition-all">
+          <button className="flex items-center gap-2 px-8 py-3 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-full text-xs font-black text-slate-400 dark:text-slate-500 shadow-sm hover:shadow-md hover:text-slate-600 dark:hover:text-slate-300 transition-all transition-colors">
             <ChevronRight size={14} className="rotate-90" /> 加载更多
           </button>
         </div>
@@ -1345,7 +1345,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'register' }: { isOpen: bool
 
           <div className="relative z-10 bg-white/20 backdrop-blur-xl border border-white/30 rounded-3xl p-6 shadow-2xl">
             <div className="bg-white text-indigo-600 px-4 py-1.5 rounded-full font-black text-xs inline-block mb-4 shadow-lg shadow-black/10">
-              微生之最
+              星眸有光
             </div>
             <h2 className="text-4xl font-black text-white leading-tight mb-4 tracking-tighter">
               {mode === 'register' ? '注册 / 登录' : '欢迎回来'}
@@ -1376,7 +1376,7 @@ function AuthModal({ isOpen, onClose, initialMode = 'register' }: { isOpen: bool
              <div className="w-14 h-14 bg-gradient-to-br from-purple-600 to-blue-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-xl mb-3">
                 W
              </div>
-             <h3 className="text-xl font-black text-slate-800 dark:text-white tracking-tight transition-colors">微生之最</h3>
+             <h3 className="text-xl font-black text-slate-800 dark:text-white tracking-tight transition-colors">星眸有光</h3>
              <span className="text-[9px] text-slate-300 dark:text-slate-600 font-black tracking-widest uppercase transition-colors">WWW.SWSZZ.CN</span>
           </div>
 
@@ -1576,11 +1576,11 @@ function Sidebar({ onRegisterClick, onLoginClick }: { onRegisterClick?: () => vo
       </div>
 
       {/* Wechat Search Card */}
-      <div className="bg-[#00c853] dark:bg-[#00a846] rounded-2xl p-4 text-white shadow-lg overflow-hidden relative group transition-colors">
+      <div className="bg-[#00c853] dark:bg-[#008a39] rounded-2xl p-4 text-white shadow-lg overflow-hidden relative group transition-colors">
         <div className="flex items-start justify-between mb-4 relative z-10">
           <div className="flex items-center gap-3">
-             <div className="bg-white p-1 rounded-lg">
-               <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=wechat_search" className="w-12 h-12" alt="QR" />
+             <div className="bg-white dark:bg-slate-800 p-1 rounded-lg transition-colors">
+               <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=wechat_search" className="w-12 h-12 dark:invert" alt="QR" />
              </div>
              <div>
                <div className="flex items-center gap-1 font-bold text-sm">
@@ -1590,9 +1590,9 @@ function Sidebar({ onRegisterClick, onLoginClick }: { onRegisterClick?: () => vo
              </div>
           </div>
         </div>
-        <div className="relative z-10 flex items-center bg-white dark:bg-slate-800 rounded-lg px-3 py-2 text-slate-400 group-hover:scale-[1.02] transition-all">
+        <div className="relative z-10 flex items-center bg-white dark:bg-slate-800/80 rounded-lg px-3 py-2 text-slate-400 group-hover:scale-[1.02] transition-all">
           <Search size={14} className="mr-2" />
-          <span className="text-xs font-bold text-slate-800 dark:text-white transition-colors">微生之最</span>
+          <span className="text-xs font-bold text-slate-800 dark:text-white transition-colors">星眸有光</span>
         </div>
         <div className="absolute -right-4 -bottom-6 opacity-10 rotate-12 transition-transform group-hover:scale-125">
           <MessageCircle size={100} fill="white" />
@@ -1707,10 +1707,10 @@ function Footer({ onAboutClick, onLinksClick }: { onAboutClick?: () => void; onL
         <div className="max-w-xs shrink-0">
           <div className="flex items-center gap-2 mb-4">
             <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-xl">W</div>
-            <span className="text-2xl font-bold dark:text-white transition-colors">微生之最</span>
+            <span className="text-2xl font-bold dark:text-white transition-colors">星眸有光</span>
           </div>
           <p className="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed transition-colors">
-            微生之最致力于为编程爱好者提供优质教程、破解软件下载与绿色资源，让技术交流更高效、资源获取更便捷！
+            星眸有光致力于为编程爱好者提供优质教程、破解软件下载与绿色资源，让技术交流更高效、资源获取更便捷！
           </p>
         </div>
 
@@ -1775,7 +1775,7 @@ function Footer({ onAboutClick, onLinksClick }: { onAboutClick?: () => void; onL
             <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-2 whitespace-nowrap transition-colors">扫码加微信</span>
           </div>
         </div>
-        <p className="text-[10px] text-slate-300 dark:text-slate-600 opacity-60 transition-colors">© 2026 微生之最 · 尽享资源探索之乐</p>
+        <p className="text-[10px] text-slate-300 dark:text-slate-600 opacity-60 transition-colors">© 2026 星眸有光 · 尽享资源探索之乐</p>
       </div>
     </footer>
   );
@@ -1897,31 +1897,31 @@ function ProfilePage({ onBack }: { onBack: () => void }) {
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="bg-slate-50 min-h-screen pb-20 sm:pb-0"
+      className="bg-slate-50 dark:bg-slate-950 min-h-screen pb-20 sm:pb-0 transition-colors"
     >
-      <div className="max-w-xl mx-auto bg-white min-h-screen shadow-xl">
+      <div className="max-w-xl mx-auto bg-white dark:bg-slate-900 min-h-screen shadow-xl transition-colors">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 sticky top-0 bg-white/80 backdrop-blur-md z-20">
-          <button onClick={onBack} className="p-2 text-slate-800">
+        <div className="flex items-center justify-between p-4 sticky top-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-20 transition-colors">
+          <button onClick={onBack} className="p-2 text-slate-800 dark:text-slate-200">
             <X size={24} />
           </button>
           <div className="text-center flex-1">
-            <h2 className="text-sm font-black text-slate-800">用户中心-微生之最</h2>
-            <p className="text-[8px] font-bold text-slate-400 tracking-widest uppercase">www.swszz.cn</p>
+            <h2 className="text-sm font-black text-slate-800 dark:text-white">用户中心-星眸有光</h2>
+            <p className="text-[8px] font-bold text-slate-400 dark:text-slate-600 tracking-widest uppercase">www.swszz.cn</p>
           </div>
-          <button className="p-2 text-slate-800">
+          <button className="p-2 text-slate-800 dark:text-slate-200">
             <Menu size={24} />
           </button>
         </div>
 
         {/* Banner section */}
         <div className="relative h-48 sm:h-64 overflow-hidden">
-          <img src="https://picsum.photos/seed/portrait/800/600" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+          <img src="https://picsum.photos/seed/portrait/800/600" className="w-full h-full object-cover dark:opacity-60" referrerPolicy="no-referrer" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 dark:from-slate-950 to-transparent"></div>
           
           {/* Avatar overlap */}
           <div className="absolute -bottom-10 left-6">
-            <div className="w-24 h-24 rounded-full border-4 border-white overflow-hidden shadow-xl bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center">
+            <div className="w-24 h-24 rounded-full border-4 border-white dark:border-slate-800 overflow-hidden shadow-xl bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center transition-colors">
                <div className="text-white text-5xl font-black italic tracking-tighter scale-y-110">W</div>
             </div>
           </div>
@@ -1929,51 +1929,51 @@ function ProfilePage({ onBack }: { onBack: () => void }) {
 
         {/* User Info */}
         <div className="pt-14 px-6 mb-8">
-          <h1 className="text-2xl font-black text-pink-500 mb-1">Hi! 请登录</h1>
+          <h1 className="text-2xl font-black text-pink-500 dark:text-pink-400 mb-1">Hi! 请登录</h1>
         </div>
 
         <div className="px-4 space-y-4">
           {/* Points Card */}
-          <div className="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm flex items-center justify-between group cursor-pointer hover:shadow-md transition-all">
+          <div className="bg-white dark:bg-slate-800/50 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm flex items-center justify-between group cursor-pointer hover:shadow-md transition-all transition-colors">
             <div>
-              <div className="flex items-center gap-1 text-slate-400 font-black text-xs mb-2">
+              <div className="flex items-center gap-1 text-slate-400 dark:text-slate-500 font-black text-xs mb-2 transition-colors">
                 积分 <ChevronRight size={14} />
               </div>
-              <span className="text-3xl font-black text-orange-500 tracking-tighter">0</span>
+              <span className="text-3xl font-black text-orange-500 dark:text-orange-400 tracking-tighter transition-colors">0</span>
             </div>
-            <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center group-hover:rotate-12 transition-transform">
+            <div className="w-12 h-12 bg-orange-100 dark:bg-orange-950/30 rounded-full flex items-center justify-center group-hover:rotate-12 transition-all">
                <div className="relative">
-                 <div className="w-6 h-4 bg-orange-400 rounded-sm"></div>
-                 <div className="absolute -top-1 -right-1 w-2 h-2 bg-orange-300 rounded-full"></div>
+                 <div className="w-6 h-4 bg-orange-400 dark:bg-orange-500 rounded-sm"></div>
+                 <div className="absolute -top-1 -right-1 w-2 h-2 bg-orange-300 dark:bg-orange-400 rounded-full"></div>
                </div>
             </div>
           </div>
 
           {/* My Services */}
-          <div className="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm">
-             <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-6 pl-1">我的服务</h3>
+          <div className="bg-white dark:bg-slate-800/50 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm transition-colors">
+             <h3 className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6 pl-1 transition-colors">我的服务</h3>
              <div className="grid grid-cols-2 gap-4">
                {services.map((s, i) => (
                  <div key={i} className="flex flex-col items-center gap-3">
-                   <div className={`w-12 h-12 ${s.color} rounded-2xl flex items-center justify-center shadow-lg shadow-blue-100`}>
+                   <div className={`w-12 h-12 ${s.color} rounded-2xl flex items-center justify-center shadow-lg shadow-blue-100 dark:shadow-blue-900/10`}>
                      <div className="text-white">{s.icon}</div>
                    </div>
-                   <span className="text-[10px] font-black text-slate-400">{s.name}</span>
+                   <span className="text-[10px] font-black text-slate-400 dark:text-slate-500">{s.name}</span>
                  </div>
                ))}
              </div>
           </div>
 
           {/* Function Settings */}
-          <div className="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm">
-             <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-6 pl-1">功能设置</h3>
+          <div className="bg-white dark:bg-slate-800/50 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm transition-colors">
+             <h3 className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6 pl-1 transition-colors">功能设置</h3>
              <div className="grid grid-cols-3 gap-4">
                {settings.map((s, i) => (
                  <div key={i} className="flex flex-col items-center gap-3">
-                   <div className={`w-12 h-12 ${s.color} rounded-2xl flex items-center justify-center shadow-lg shadow-slate-100`}>
+                   <div className={`w-12 h-12 ${s.color} rounded-2xl flex items-center justify-center shadow-lg shadow-slate-100 dark:shadow-black/20`}>
                      <div className="text-white">{s.icon}</div>
                    </div>
-                   <span className="text-[10px] font-black text-slate-400">{s.name}</span>
+                   <span className="text-[10px] font-black text-slate-400 dark:text-slate-500">{s.name}</span>
                  </div>
                ))}
              </div>
@@ -1982,16 +1982,16 @@ function ProfilePage({ onBack }: { onBack: () => void }) {
 
         {/* Footer info (same as notification) */}
         <div className="mt-12 text-center space-y-4 pb-12">
-          <div className="flex justify-center items-center gap-2 text-[11px] font-black text-slate-300">
+          <div className="flex justify-center items-center gap-2 text-[11px] font-black text-slate-300 dark:text-slate-700 transition-colors">
              <span>友链申请</span>
-             <span className="w-1 h-1 rounded-full bg-slate-200"></span>
+             <span className="w-1 h-1 rounded-full bg-slate-200 dark:bg-slate-800 transition-colors"></span>
              <span>关于我们</span>
-             <span className="w-1 h-1 rounded-full bg-slate-200"></span>
+             <span className="w-1 h-1 rounded-full bg-slate-200 dark:bg-slate-800 transition-colors"></span>
              <span>网站地图</span>
           </div>
-          <p className="text-[10px] font-bold text-slate-300 opacity-60">陕ICP备2024024726号-2</p>
+          <p className="text-[10px] font-bold text-slate-300 dark:text-slate-700 opacity-60">陕ICP备2024024726号-2</p>
           
-          <div className="pt-8 flex justify-center gap-6 text-slate-200">
+          <div className="pt-8 flex justify-center gap-6 text-slate-200 dark:text-slate-800 transition-colors">
             <MessageCircle size={20} />
             <User size={20} />
             <Flame size={20} />
@@ -2023,18 +2023,18 @@ function NotificationCenter({ onBack }: { onBack: () => void }) {
     <motion.div 
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-white min-h-screen pt-4 pb-20 sm:pb-0"
+      className="bg-white dark:bg-slate-900 min-h-screen pt-4 pb-20 sm:pb-0 transition-colors"
     >
       <div className="max-w-xl mx-auto px-6">
         <div className="flex items-center justify-between mb-8">
-          <button onClick={onBack} className="p-2 text-slate-800">
+          <button onClick={onBack} className="p-2 text-slate-800 dark:text-slate-200">
             <X size={24} />
           </button>
           <div className="text-center flex-1">
-            <h2 className="text-sm font-black text-slate-800">消息中心-微生之最</h2>
-            <p className="text-[8px] font-bold text-slate-400 tracking-widest uppercase">www.swszz.cn</p>
+            <h2 className="text-sm font-black text-slate-800 dark:text-white">消息中心-星眸有光</h2>
+            <p className="text-[8px] font-bold text-slate-400 dark:text-slate-600 tracking-widest uppercase">www.swszz.cn</p>
           </div>
-          <button className="p-2 text-slate-800">
+          <button className="p-2 text-slate-800 dark:text-slate-200">
             <Menu size={24} />
           </button>
         </div>
@@ -2042,59 +2042,59 @@ function NotificationCenter({ onBack }: { onBack: () => void }) {
         <div className="flex justify-between items-center mb-12 sm:mb-16">
           {categories.map((cat, i) => (
             <div key={i} className="flex flex-col items-center gap-3">
-              <div className={`w-12 h-12 ${cat.color} rounded-full flex items-center justify-center shadow-lg shadow-${cat.color.split('-')[1]}-100`}>
-                {typeof cat.icon === 'string' ? (
+              <div className={`w-12 h-12 ${cat.color} rounded-full flex items-center justify-center shadow-lg shadow-${cat.color.split('-')[1]}-100 dark:shadow-black/20`}>
+                {cat.icon === 'NEW' ? (
                   <span className="text-[10px] font-black text-white">{cat.icon}</span>
                 ) : (
                   <div className="text-white">{cat.icon}</div>
                 )}
               </div>
-              <span className="text-[10px] font-black text-slate-400">{cat.name}</span>
+              <span className="text-[10px] font-black text-slate-400 dark:text-slate-500">{cat.name}</span>
             </div>
           ))}
         </div>
 
-        <div className="bg-white rounded-3xl border border-slate-50 shadow-2xl shadow-slate-200/50 p-12 text-center">
-          <h3 className="text-xl font-bold text-slate-400 mb-8">Hi! 请登录</h3>
+        <div className="bg-white dark:bg-slate-950/50 rounded-3xl border border-slate-50 dark:border-slate-800 shadow-2xl shadow-slate-200/50 dark:shadow-black/20 p-12 text-center transition-colors">
+          <h3 className="text-xl font-bold text-slate-400 dark:text-slate-600 mb-8 transition-colors">Hi! 请登录</h3>
           
           <div className="flex gap-4 mb-12">
-            <button className="flex-1 bg-cyan-500 text-white rounded-xl py-3.5 font-black text-xs shadow-lg shadow-cyan-100 flex items-center justify-center gap-2">
+            <button className="flex-1 bg-cyan-500 text-white rounded-xl py-3.5 font-black text-xs shadow-lg shadow-cyan-100 dark:shadow-cyan-900/20 flex items-center justify-center gap-2">
               <ArrowRight size={16} className="rotate-180" /> 登录
             </button>
-            <button className="flex-1 bg-orange-500 text-white rounded-xl py-3.5 font-black text-xs shadow-lg shadow-orange-100 flex items-center justify-center gap-2">
+            <button className="flex-1 bg-orange-500 text-white rounded-xl py-3.5 font-black text-xs shadow-lg shadow-orange-100 dark:shadow-orange-900/20 flex items-center justify-center gap-2">
               <User size={16} fill="currentColor" /> 注册
             </button>
           </div>
 
-          <div className="relative mb-8">
+          <div className="relative mb-8 text-center">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-100"></div>
+              <div className="w-full border-t border-slate-100 dark:border-slate-800 transition-colors"></div>
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-white px-4 text-[10px] font-black text-slate-300 uppercase tracking-widest">社交账号登录</span>
+              <span className="bg-white dark:bg-slate-900 px-4 text-[10px] font-black text-slate-300 dark:text-slate-600 uppercase tracking-widest transition-colors">社交账号登录</span>
             </div>
           </div>
 
           <div className="flex justify-center gap-6 mb-4">
              {socialLogins.map((social, i) => (
-               <button key={i} className="w-10 h-10 rounded-full border border-slate-50 shadow-md flex items-center justify-center hover:scale-110 transition-transform">
+                <button key={i} className="w-10 h-10 rounded-full border border-slate-50 dark:border-slate-800 bg-white dark:bg-slate-800 shadow-md flex items-center justify-center hover:scale-110 transition-all transition-colors">
                  {social.icon}
-               </button>
+                </button>
              ))}
           </div>
         </div>
 
-        <div className="mt-16 text-center space-y-4">
-          <div className="flex justify-center items-center gap-2 text-[11px] font-black text-slate-300">
+        <div className="mt-16 text-center space-y-4 pb-12">
+          <div className="flex justify-center items-center gap-2 text-[11px] font-black text-slate-300 dark:text-slate-700 transition-colors">
              <span>友链申请</span>
-             <span className="w-1 h-1 rounded-full bg-slate-200"></span>
+             <span className="w-1 h-1 rounded-full bg-slate-200 dark:bg-slate-800 transition-colors"></span>
              <span>关于我们</span>
-             <span className="w-1 h-1 rounded-full bg-slate-200"></span>
+             <span className="w-1 h-1 rounded-full bg-slate-200 dark:bg-slate-800 transition-colors"></span>
              <span>网站地图</span>
           </div>
-          <p className="text-[10px] font-bold text-slate-300 opacity-60">陕ICP备2024024726号-2</p>
+          <p className="text-[10px] font-bold text-slate-300 dark:text-slate-700 opacity-60">陕ICP备2024024726号-2</p>
           
-          <div className="pt-8 flex justify-center gap-6 text-slate-200">
+          <div className="pt-8 flex justify-center gap-6 text-slate-200 dark:text-slate-800 transition-colors">
             <MessageCircle size={20} />
             <User size={20} />
             <Flame size={20} />
@@ -2564,15 +2564,15 @@ export default function App() {
             <div className="max-w-7xl mx-auto px-4 pb-12">
               <CategoryCards onLinksClick={handleLinksClick} onCategoryClick={handleCategoryClick} />
 
-              {/* Announcement Bar Mobile Style */}
-              <div className="max-w-7xl mx-auto mb-6">
-                <div className="bg-red-50/50 border border-red-100 rounded-full py-3 px-6 flex items-center gap-3 shadow-sm hover:bg-red-100 transition-colors group cursor-pointer sm:rounded-2xl">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-md grow-0 shrink-0">
-                    <Home size={10} fill="currentColor" />
-                  </div>
-                  <p className="text-[10px] sm:text-xs font-bold text-red-500 truncate">如有资源失效请在对应文章下评论</p>
-                </div>
-              </div>
+      {/* Announcement Bar Mobile Style */}
+      <div className="max-w-7xl mx-auto mb-6">
+        <div className="bg-red-50/50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/30 rounded-full py-3 px-6 flex items-center gap-3 shadow-sm hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors group cursor-pointer sm:rounded-2xl transition-colors">
+          <div className="w-5 h-5 sm:w-6 sm:h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-md grow-0 shrink-0">
+            <Home size={10} fill="currentColor" />
+          </div>
+          <p className="text-[10px] sm:text-xs font-bold text-red-500 dark:text-red-400 truncate tracking-wide transition-colors">如有资源失效请在对应文章下评论</p>
+        </div>
+      </div>
 
               <div className="flex flex-col lg:flex-row gap-8">
                 <div className="flex-1 overflow-hidden space-y-6">
@@ -2766,7 +2766,7 @@ export default function App() {
                   <div className="hidden lg:block relative w-full h-48 rounded-[2rem] overflow-hidden mb-8 shadow-2xl shadow-blue-500/10 group bg-blue-600 border-4 border-white/20">
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-500 opacity-90"></div>
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-white z-10 p-6 pointer-events-none">
-                      <h2 className="text-2xl sm:text-3xl font-black tracking-widest mb-2 group-hover:scale-105 transition-transform drop-shadow-lg">微生之最</h2>
+                      <h2 className="text-2xl sm:text-3xl font-black tracking-widest mb-2 group-hover:scale-105 transition-transform drop-shadow-lg">星眸有光</h2>
                       <p className="text-xs sm:text-sm font-bold tracking-[0.2em] opacity-90 uppercase text-center drop-shadow-md">从微观到宏观，用技术改变世界</p>
                     </div>
                     <motion.div 
